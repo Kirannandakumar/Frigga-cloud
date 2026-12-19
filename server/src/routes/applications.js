@@ -37,7 +37,7 @@ export function createApplicationRouter(Application) {
       const application = await Application.findByIdAndUpdate(
         request.params.id,
         value,
-        { new: true, runValidators: true },
+        { returnDocument: 'after', runValidators: true },
       );
       if (!application) return response.status(404).json({ message: 'Application not found.' });
       response.json(application);

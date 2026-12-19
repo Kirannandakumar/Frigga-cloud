@@ -24,7 +24,7 @@ server/src/app.js       Express app and middleware
 server/src/routes/      Application CRUD endpoints
 server/src/models/      Mongoose schema
 server/src/validation/  Request validation
-server/test/            API tests (in-memory model; no MongoDB needed)
+server/test/            API unit and MongoDB integration tests
 ```
 
 ## Run locally
@@ -53,7 +53,7 @@ Requirements: Node.js 20.19+ and a MongoDB instance (local or Atlas).
 
 4. Open [http://localhost:5173](http://localhost:5173). The API listens on [http://localhost:5000](http://localhost:5000); check `/api/health` for its health response.
 
-To run the production frontend build, use `npm run build`. To run the API test suite without a database, use `npm test`.
+To run the production frontend build, use `npm run build`. Run `npm test` for API unit tests and a MongoDB integration test. The integration test starts a temporary MongoDB server and downloads its binary on the first run; no separate database setup is needed for tests.
 
 ## API
 
@@ -69,7 +69,9 @@ Application fields: `company` and `role` are required; `status`, `appliedDate`, 
 
 ## Screenshots and demonstration
 
-Run the app locally and capture the main application view after adding a few sample records. Add the resulting screenshot or a short demo link here before submitting the repository.
+![Trailhead application dashboard](screenshots/trailhead-dashboard.png)
+
+The screenshot shows the dashboard with a fictional sample application.
 
 ## Code0 development notes
 
@@ -79,4 +81,4 @@ The assessment requests 3–5 concrete Code0 activities, including what Code0 co
 
 - This demo has no authentication or per-user data isolation; do not use it for private production data.
 - It expects one MongoDB database and a single configured frontend origin.
-- Browser/API tests use an in-memory model, so they verify request behavior but not a live MongoDB deployment.
+- The integration test uses a temporary MongoDB server; it does not verify connectivity to a separately hosted MongoDB deployment.
